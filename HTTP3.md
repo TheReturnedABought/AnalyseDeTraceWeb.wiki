@@ -1,3 +1,4 @@
+![Screenshot 2024-12-19 185605](https://github.com/user-attachments/assets/5b40500c-52d5-4e00-8460-b25eb91ec575)
 ## 1. Phase de poignée de main
 ### Paquets n° 1 à 5 :
 Ils font partie de la prise de contact QUIC.
@@ -15,7 +16,7 @@ La poignée de main se termine avec succès, les paquets cryptés « Protected P
 La majorité des paquets sont marqués comme « Protected Payload ».
 Cela signifie qu'après la poignée de main, toutes les communications ultérieures sont cryptées à l'aide des clés négociées pour la session.
 Aucune erreur immédiate ou retransmission n'est visible sur la capture d'écran.
-Observation :
+### Observation :
 
 La session QUIC semble stable, avec une communication cohérente entre le client (192.168.0.40) et le serveur (35.186.224.24 ou 64.233.184.103).
 ## 3. Trames Ping
@@ -32,7 +33,7 @@ La trace montre la communication entre le client et plusieurs serveurs :
 Ces adresses IP pourraient représenter :
 des serveurs à charge équilibrée dans une architecture distribuée.
 Différentes étapes de la connexion QUIC (par exemple, la poignée de main initiale sur une IP, le transfert de données sur une autre).
-Observation :
+### Observation :
 
 Il s'agit d'un comportement typique des services web à grande échelle, comme Google ou les fournisseurs de CDN.
 ## 5. Taille des paquets QUIC
