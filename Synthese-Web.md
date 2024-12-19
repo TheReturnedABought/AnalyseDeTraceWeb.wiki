@@ -38,83 +38,83 @@ Les ports utilisé sont:
 
 ### Structure d'une requête HTTP :
 
-Ligne de requête : Includes:
+Une requête HTTP se compose de trois éléments principaux :
 
-Méthode : Type de demande (par exemple, GET, POST).
+1. Première ligne de la requête :
 
-URI : Chemin d'accès à la ressource demandée.
+* Méthode HTTP : Indique l'action à réaliser (par exemple, GET, POST, PUT, DELETE, etc.).
+* URI (Uniform Resource Identifier) : Spécifie la ressource ou le document demandé.
 
-Version HTTP : Indique la version (par exemple, HTTP/1.1).
+* Version d'HTTP : Indique la version du protocole HTTP utilisée (par exemple, HTTP/1.1, HTTP/2).
 
-En-têtes : Métadonnées facultatives (par exemple, l'en-tête Host est obligatoire dans HTTP/1.1).
+2. En-tête de la requête : Contient des paramètres supplémentaires sous forme de paires nom-valeur. L'en-tête peut inclure des informations telles que le type de contenu, le type d'encodage, les cookies, etc. À partir de HTTP/1.1, l'en-tête doit obligatoirement inclure le champ "Host", qui indique l'hôte du serveur. L'en-tête se termine par une ligne vide.
 
-Corps (facultatif) : Données envoyées avec la demande.
+3. Document MIME (facultatif) : Ce peut être un corps de la requête, par exemple lors d'une requête POST ou PUT, où des données supplémentaires (comme un formulaire ou un fichier) sont envoyées avec la requête.
 
 ### Structure de la réponse HTTP :
 
-Ligne d'état : Includes:
+1. Première ligne de la réponse (ou ligne de statut) :
 
-Version HTTP : Version utilisée dans la réponse.
+* Version HTTP : Indique la version du protocole HTTP utilisée par le serveur (par exemple, HTTP/1.1, HTTP/2).
 
-Code d'état : Code numérique (par exemple, 200, 404).
+* Code de statut : Un numéro à trois chiffres indiquant le résultat de la requête. Les codes sont classés en cinq catégories :
 
-Message d'état : Texte expliquant le code d'état.
+1xx : Informations (ex : 100 - Continue)
 
-En-têtes : Métadonnées relatives à la réponse.
+2xx : Succès (ex : 200 - OK)
 
-Corps : Contenu de la ressource.
+3xx : Redirections (ex : 301 - Moved Permanently)
 
-### Codes d'état :
+4xx : Erreurs côté client (ex : 404 - Not Found)
 
-1xx : Information (par exemple, 101 Switching Protocols).
+5xx : Erreurs côté serveur (ex : 500 - Internal Server Error)
 
-2xx : Succès (par exemple, 200 OK, 201 Created).
+* Message de statut : Une brève description du code de statut (par exemple, "OK" pour le code 200).
 
-3xx : Redirection (par exemple, 301 Moved Permanently).
+2. En-tête de la réponse : Contient des informations supplémentaires sur la réponse, comme le type de contenu, la longueur du contenu, les cookies, les informations de cache, etc. Chaque champ d'en-tête est une paire nom-valeur, et l'en-tête se termine par une ligne vide.
 
-4xx : Erreurs du client (par exemple, 400 Bad Request, 404 Not Found).
+3. Corps de la réponse (facultatif) : Le contenu réel de la réponse, qui peut être du texte, des fichiers, des images, ou d'autres données. Le corps est souvent absent dans les réponses de type 1xx ou 3xx, mais il est présent dans les réponses 2xx (par exemple, lorsque le serveur renvoie une page HTML).
 
-5xx : Erreurs du serveur (par exemple, 500 Internal Server Error).
 
 ## L'évolution de HTTP :
 ### HTTP 0.9 (1989):
 
-Proposée par Tim Berners-Lee, cette première version ne supportait que la méthode GET.
-Il n'y avait pas de gestion d'en-tête ou de statut.
-La réponse était un simple fichier HTML.
+La première version ne prenait en charge que les méthodes GET.
+Pas d'en-tête ni de message d'état.
+La réponse est qu'un fichier HTML.
 
 ### HTTP/1.0 (1996):
 
-Introduction de méthodes supplémentaires, d'en-têtes et de lignes d'état.
-Bien qu'utilisable pour l'échange de divers formats de fichiers, il n'était pas normalisé et souffrait de problèmes d'interopérabilité.
+Introduit des méthodes multiples, des en-têtes et des lignes d'etats.
+Peut être utilisé pour échanger différents formats de fichiers, mais n'est pas normalisé et présente des problèmes d'interopérabilité.
 
 ### HTTP/1.1 (1997) :
 
-Version normalisée comportant plusieurs améliorations majeures :
-Connexions persistantes pour éviter les ouvertures et fermetures répétées.
+Version standardisé avec quelques améliorations importantes :
+Connexions persistantes pour éviter les répétitions d'ouverture/fermeture.
 Négociation du contenu (langue, encodage).
-Hébergement multiple via le champ Host.
-Pipelining (peu utilisé) permettant l'envoi simultané de plusieurs requêtes, limité par la séquentialité des réponses.
+Plusieurs hôtes disponibles dans le champ Host.
+Le pipelining (rarement utilisé) permet d'envoyer plusieurs requêtes simultanément, mais avec un ordre de réponse limité.
 
 ### Développements notables :
 * HTTPS (1994) : Sécurisation des échanges via SSL/TLS.
-* WebDAV (1997) : Extension pour l'édition collaborative et la gestion de documents à distance.
-* REST API : Modèle d'accès à des ressources via des URI avec des verbes HTTP standards (GET, POST, etc.), souvent en JSON.
+* WebDAV (1997) : Suite étendue de publication collaborative et de gestion de documents à distance.
+* REST API : Le modèle utilise des URI et des méthodes HTTP (GET, POST, PUT, DELETE) pour échanger des données JSON entre client et serveur dans les architectures web modernes.
 
 ### HTTP/2 (2015) :
 
 Répond aux limitations de performance de HTTP/1.1 avec :
-* Le codage binaire pour une plus grande efficacité.
-* Le multiplexage pour traiter plusieurs requêtes simultanées sans contrainte d'ordre.
+* Codage binaire pour de meilleures performances.
+* Traitement simultané de plusieurs requêtes dans n'importe quel ordre.
+* Envoi de ressources au serveur avant la requête (peu utilisé).
+* compatibilité HTTP/1.1.
 * Compression des en-têtes.
-* La poussée du serveur pour envoyer des ressources avant qu'elles ne soient demandées (pas largement adoptée).
-* Rétrocompatibilité avec HTTP/1.1.
 
 ### HTTP/3 (2018) :
 
-Basé sur le protocole QUIC qui fonctionne au-dessus de UDP, il améliore la performance grâce à :
-* Établissement plus rapide des connexions (évite le handshake TCP).
-* Résilience face aux changements de réseau.
-* Chiffrement intégré via QUIC/TLS, réduisant le temps de connexion.
+Basé sur le protocole QUIC qui fonctionne au-dessus de UDP:
+* Permet des connexions plus rapides (minimise les échanges TCP).
+* Adaptabilité aux modifications du réseau.
+* Cryptage QUIC/TLS intégré pour réduire la durée de la connexion.
 
 ## Serveurs Web
