@@ -42,7 +42,7 @@ images et un favicon. Ces ressources sont toutes servies avec succès par le ser
 
 
 
-* Images
+###  Images
 
 * Image 2378 :
 
@@ -75,8 +75,6 @@ images et un favicon. Ces ressources sont toutes servies avec succès par le ser
 * Trame 2574 :
 
 * Requête : GET /css/images/header-major-on-dark.svg HTTP/1.1
-
-* Réponse :200 OK (image/svg+xml)
 
 * Réponse : 200 OK (trame: 2594)
 
