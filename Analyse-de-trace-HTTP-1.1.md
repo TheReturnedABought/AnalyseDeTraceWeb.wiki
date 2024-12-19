@@ -1,3 +1,4 @@
+![Screenshot 2024-12-19 174035](https://github.com/user-attachments/assets/dfae2d2e-7e96-4f60-ad93-78e680a5a75b)
 ## 1. Demande GET initiale
 
 * Trame 2203 :
