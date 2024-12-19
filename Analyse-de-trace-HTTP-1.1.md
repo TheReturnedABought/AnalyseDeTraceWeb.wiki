@@ -1,49 +1,89 @@
+## 1. Demande GET initiale
+
+Trame 2203 :
+
+Requête : GET / HTTP/1.1
+
+Source : 192.168.0.40 (Client)
+
+Destination : 146.190.62.39 (Serveur)
+
+Réponse : 200 OK (text/html)(trame: 2208)
 
 
-1. Initial GET Request
-Frame 2203:
-Request: GET / HTTP/1.1
-Source: 192.168.0.40 (Client)
-Destination: 146.190.62.39 (Server)
-Response: 200 OK (text/html)
-Purpose: This is the client's request for the main HTML document.
-2. Subsequent Requests for Associated Resources
-The client, after receiving the HTML document, requests additional resources required to render the page, including JavaScript, CSS, images, and a favicon. These resources are all served successfully by the server (200 OK responses).
+## 2. Demandes ultérieures de ressources associées
 
-JavaScript
-Frame 2208:
-Request: GET /js/init.min.js HTTP/1.1
-Response: 200 OK (application/javascript)
-Purpose: This script likely contains initialization logic for the webpage.
-CSS Files
-Frame 2211:
-Request: GET /css/style.min.css HTTP/1.1
-Response: 200 OK (text/css)
-Purpose: Provides the primary styling for the webpage.
-Frame 2295:
-Request: GET /css/style-wide.min.css HTTP/1.1
-Response: 200 OK (text/css)
-Purpose: Additional styling, perhaps for responsive design or widescreen layouts.
+Après avoir reçu le document HTML, le client demande les ressources supplémentaires nécessaires au rendu de la page, notamment JavaScript, CSS, des 
+images et un favicon. Ces ressources sont toutes servies avec succès par le serveur (réponses 200 OK).
+
+### JavaScript
+
+Cadre 2211 :
+
+Requête : GET /js/init.min.js HTTP/1.1
+
+Réponse : 200 OK (application/javascript)(trame: 2292)
+
+
+### Fichiers CSS
+
+Trame 2294 :
+
+Request : GET /css/style.min.css HTTP/1.1
+
+Réponse : 200 OK (texte/css)(trame: 2321)
+
+
+Trame 2295 :
+
+Requête : GET /css/style-wide.min.css HTTP/1.1
+
+Réponse : 200 OK (texte/css)(trame: 2315)
+
+
+
 Images
-Frame 2317:
-Request: GET /css/images/banner.svg HTTP/1.1
-Response: 200 OK (image/svg+xml)
-Purpose: A banner image or graphical element for the page.
-Frame 2318:
-Request: GET /css/images/header-major-on-light.svg HTTP/1.1
-Response: 200 OK (image/svg+xml)
-Purpose: Header image in light mode.
-Favicon
-Frame 2573:
-Request: GET /favicon.ico HTTP/1.1
-Response: 200 OK (image/x-icon)
-Purpose: The icon displayed in the browser tab for the site.
-Alternative Images
-Frame 2574:
-Request: GET /css/images/header-major-on-dark.svg HTTP/1.1
-Response: 200 OK (image/svg+xml)
-Purpose: Header image in dark mode.
-3. Observations
-All requests have received successful responses (200 OK).
-The sequence of requests follows a standard pattern: main HTML, JavaScript, CSS, images, and favicon.
-The client (192.168.0.40) is interacting with a single server (146.190.62.39).
+
+Image 2378 :
+
+Requête : GET /css/images/banner.svg HTTP/1.1
+
+Réponse : 200 OK (image/svg+xml)(trame:2571)
+
+
+
+Image 2379 :
+
+Request : GET /css/images/header-major-on-light.svg HTTP/1.1
+
+Réponse : 200 OK (image/svg+xml)(trame:2572)
+
+
+
+### Favicon
+
+Trame 2573 :
+
+Requête : GET /favicon.ico HTTP/1.1
+
+Réponse : 200 OK (image/x-icon)(trame: 2592)
+
+
+
+### Images alternatives
+
+Trame 2574 :
+
+Requête : GET /css/images/header-major-on-dark.svg HTTP/1.1
+
+Réponse :200 OK (image/svg+xml)
+
+Réponse : 200 OK (trame: 2594)
+
+## 3.Observations
+
+Toutes les demandes ont reçu une réponse positive (200 OK).
+
+La séquence des demandes suit un modèle standard : HTML principal, JavaScript, CSS, images et favicon.
+
+Le client (192.168.0.40) interagit avec un seul serveur (146.190.62.39).
