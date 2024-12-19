@@ -76,7 +76,7 @@ Corps : Contenu de la ressource.
 
 5xx : Erreurs du serveur (par exemple, 500 Internal Server Error).
 
-## The evolution of HTTP :
+## L'évolution de HTTP :
 ### HTTP 0.9 (1989):
 
 Proposée par Tim Berners-Lee, cette première version ne supportait que la méthode GET.
