@@ -42,3 +42,15 @@ Les données de l'application sont compactes ou groupées.
 ### Observation :
 
 Comportement normal ; la taille des paquets reflète les données utiles cryptées et l'efficacité du protocole.
+## 6 Conclusions
+### Poignée de main réussie :
+La phase initiale (paquets 7 et 10) montre une poignée de main correcte entre le client et le serveur. Cela inclut l'échange du ClientHello TLS et la réponse du serveur avec un ACK. La transition vers des paquets marqués « Protected Payload » indique que la session cryptée est établie avec succès.
+
+### Communication cryptée stable :
+Les échanges se font sous forme de paquets protégés. Cela démontre que les données sont efficacement chiffrées et transmises sans erreurs visibles, assurant la confidentialité et l'intégrité des messages.
+
+### Optimisation avec 0-RTT :
+L'utilisation de la reprise 0-RTT (observée dans les paquets tels que 139 et 140) optimise le temps de latence pour rétablir une connexion. En réutilisant les paramètres négociés d'une session précédente, le client peut commencer à transmettre des données chiffrées sans attendre la fin d'une nouvelle poignée de main.
+
+### Architecture distribuée et équilibrage de charge :
+La communication avec plusieurs adresses IP (par exemple, 35.186.224.24, 64.233.184.103 et 64.233.184.105) reflète une architecture distribuée, typique d'une solution à haute disponibilité. Les différentes étapes de la connexion peuvent être gérées par des serveurs distincts pour améliorer la performance et la résilience.
