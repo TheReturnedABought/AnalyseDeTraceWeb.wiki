@@ -119,8 +119,7 @@ Basé sur le protocole QUIC qui fonctionne au-dessus de UDP:
 
 ## Serveurs Web
 
-Serveurs Web : Synthèse
-1. Fonctionnement général des serveurs Web
+### 1. Fonctionnement général des serveurs Web
 Un serveur web est un logiciel qui permet de stocker et de diffuser des pages web via le protocole HTTP (Hypertext Transfer Protocol). Lorsqu'un utilisateur demande une ressource (par exemple, une page HTML ou une image) à partir de son navigateur, le serveur web répond en envoyant cette ressource.
 
 Les principales étapes du fonctionnement d'un serveur Web sont :
@@ -129,27 +128,22 @@ Les principales étapes du fonctionnement d'un serveur Web sont :
 * Traitement de la requête : Le serveur analyse la demande (URL, type de méthode HTTP, en-têtes, etc.).
 * Réponse HTTP : Le serveur renvoie la ressource demandée (page HTML, image, fichier JavaScript, etc.) ou une erreur HTTP si la ressource est introuvable.
 * Gestion des erreurs et logs : Le serveur peut enregistrer des logs d'accès et d'erreurs pour le suivi et la maintenance.
-2. Implémentation de base d’un serveur Web
+
+### 2. Implémentation de base d’un serveur Web
 L’implémentation de base d'un serveur web nécessite un logiciel capable d'accepter des connexions sur le port 80 (HTTP) ou 443 (HTTPS) et de gérer les requêtes des clients.
 
-Exemple d'une configuration basique avec un serveur web Apache :
-
-Installation d’Apache :
-
-*Sur une distribution Linux : sudo apt-get install apache2
-/Sur Windows : Utiliser XAMPP pour une installation simplifiée.
 Exemple de configuration simple :
-"""
 
+```
 ServerName localhost
 DocumentRoot /var/www/html
 <Directory /var/www/html>
     AllowOverride All
     Require all granted
 </Directory>
-"""
+```
 
-3. Fonctionnalités avancées des serveurs Web
+### 3. Fonctionnalités avancées des serveurs Web
 Les serveurs web modernes offrent plusieurs fonctionnalités avancées qui permettent de personnaliser leur comportement :
 
 * Sécurisation avec HTTPS : Utilisation de SSL/TLS pour chiffrer les échanges entre le client et le serveur.
@@ -165,15 +159,16 @@ Le Virtual Hosting permet à un serveur web de gérer plusieurs sites web en uti
 
 Exemple de configuration pour deux sites différents :
 
-"""
+```
 <VirtualHost *:80>
     ServerName site1.com
     DocumentRoot /var/www/site1
 </VirtualHost>
-"""
-"""
+```
+
+```
 <VirtualHost *:80>
     ServerName site2.com
     DocumentRoot /var/www/site2
 </VirtualHost>
-"""
+```
