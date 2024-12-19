@@ -45,7 +45,7 @@ images et un favicon. Ces ressources sont toutes servies avec succès par le ser
 
 ###  Images
 
-* Image 2378 :
+* Trame 2378 :
 
 * Requête : GET /css/images/banner.svg HTTP/1.1
 
@@ -53,7 +53,7 @@ images et un favicon. Ces ressources sont toutes servies avec succès par le ser
 
 
 
-* Image 2379 :
+* Trame 2379 :
 
 * Request : GET /css/images/header-major-on-light.svg HTTP/1.1
 
