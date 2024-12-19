@@ -82,6 +82,8 @@ images et un favicon. Ces ressources sont toutes servies avec succès par le ser
 
 Toutes les demandes ont reçu une réponse positive (200 OK).
 
-La séquence des demandes suit un modèle standard : HTML principal, JavaScript, CSS, images et favicon.
+La séquence des demandes suit un modèle standard : HTML principal, JavaScript, CSS, images.
 
 Le client (192.168.0.40) interagit avec un seul serveur (146.190.62.39).
+
+Principalement de requetes GET
