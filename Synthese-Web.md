@@ -77,45 +77,33 @@ Une requête HTTP se compose de trois éléments principaux :
 
 
 ## L'évolution de HTTP :
-### HTTP 0.9 (1989):
+### HTTP 0.9 (1989) :
+ Première version, supportant uniquement la méthode GET, sans en-têtes ni message d'état. La réponse était un fichier HTML.
 
-La première version ne prenait en charge que les méthodes GET.
-Pas d'en-tête ni de message d'état.
-La réponse est qu'un fichier HTML.
+###  HTTP/1.0 (1996) : 
+Introduction de méthodes multiples, des en-têtes et des lignes d'état. Permet d'échanger différents formats de fichiers, mais présente des problèmes d'interopérabilité et n'était pas standardisé.
 
-### HTTP/1.0 (1996):
+### HTTP/1.1 (1997) : 
+Version standardisée avec des améliorations majeures :
 
-Introduit des méthodes multiples, des en-têtes et des lignes d'etats.
-Peut être utilisé pour échanger différents formats de fichiers, mais n'est pas normalisé et présente des problèmes d'interopérabilité.
-
-### HTTP/1.1 (1997) :
-
-Version standardisé avec quelques améliorations importantes :
-Connexions persistantes pour éviter les répétitions d'ouverture/fermeture.
-Négociation du contenu (langue, encodage).
-Plusieurs hôtes disponibles dans le champ Host.
-Le pipelining (rarement utilisé) permet d'envoyer plusieurs requêtes simultanément, mais avec un ordre de réponse limité.
-
-### Développements notables :
+* Connexions persistantes.
+* Négociation du contenu (langue, encodage).
+* Support du champ Host pour plusieurs hôtes.
+* Pipelining (envoi de requêtes simultanées, rarement utilisé).
 * HTTPS (1994) : Sécurisation des échanges via SSL/TLS.
-* WebDAV (1997) : Suite étendue de publication collaborative et de gestion de documents à distance.
-* REST API : Le modèle utilise des URI et des méthodes HTTP (GET, POST, PUT, DELETE) pour échanger des données JSON entre client et serveur dans les architectures web modernes.
 
-### HTTP/2 (2015) :
+### WebDAV (1997) :
+* Extension pour la gestion de documents et la publication collaborative à distance.
 
-Répond aux limitations de performance de HTTP/1.1 avec :
-* Codage binaire pour de meilleures performances.
-* Traitement simultané de plusieurs requêtes dans n'importe quel ordre.
-* Envoi de ressources au serveur avant la requête (peu utilisé).
-* compatibilité HTTP/1.1.
+### HTTP/2 (2015) : 
+Améliorations pour la performance :
+
+* Codage binaire et traitement simultané de plusieurs requêtes.
 * Compression des en-têtes.
+* Compatibilité avec HTTP/1.1.
 
 ### HTTP/3 (2018) :
-
-Basé sur le protocole QUIC qui fonctionne au-dessus de UDP:
-* Permet des connexions plus rapides (minimise les échanges TCP).
-* Adaptabilité aux modifications du réseau.
-* Cryptage QUIC/TLS intégré pour réduire la durée de la connexion.
+Basé sur QUIC (fonctionnant au-dessus de UDP), offrant des connexions plus rapides et une meilleure adaptabilité au réseau, avec cryptage intégré (QUIC/TLS).
 
 ## Serveurs Web
 
