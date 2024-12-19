@@ -86,4 +86,4 @@ La séquence des demandes suit un modèle standard : HTML principal, JavaScript,
 
 Le client (192.168.0.40) interagit avec un seul serveur (146.190.62.39).
 
-Principalement de requetes GET
+Principalement de requetes GET.
